@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Государственное управление в Кокандском ханстве</title>
+  <link rel="shortcut icon" href="img/ico.png" type="image/png">
+  <style>
+    :root{
+      --bg:#07101a;
+      --bg2:#0b1523;
+      --card:#0f1b2b;
+      --card2:#122033;
+      --text:#eef4fb;
+      --muted:#afbdd0;
+      --gold:#d4af37;
+      --gold2:#f0cf67;
+      --blue:#69b7ff;
+      --violet:#9a7cff;
+      --green:#79d9a3;
+      --line:rgba(255,255,255,.08);
+      --line-gold:rgba(212,175,55,.24);
+      --shadow:0 12px 28px rgba(0,0,0,.22);
+      --radius:18px;
+      --radius-lg:26px;
+      --wrap:1060px;
+      --ease:cubic-bezier(.2,.8,.2,1);
+      --dur:.68s;
+    }
+
+    *{
+      box-sizing:border-box;
+      min-width:0;
+    }
+
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family:Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top center, rgba(212,175,55,.08), transparent 18%),
+        radial-gradient(circle at top left, rgba(105,183,255,.05), transparent 22%),
+        radial-gradient(circle at top right, rgba(154,124,255,.05), transparent 22%),
+        linear-gradient(180deg, #07101a 0%, #08111c 100%);
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+
+    img{
+      display:block;
+      max-width:100%;
+    }
+
+    main{
+      width:min(100%, var(--wrap));
+      margin:0 auto;
+      padding:18px 14px 54px;
+    }
+
+    .hero,
+    .section,
+    footer{
+      content-visibility:auto;
+      contain-intrinsic-size:1px 650px;
+    }
+
+    .hero{
+      position:relative;
+      padding:24px 20px 20px;
+      border-radius:32px;
+      border:1px solid var(--line-gold);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)),
+        radial-gradient(circle at top center, rgba(212,175,55,.08), transparent 32%);
+      box-shadow:var(--shadow);
+      text-align:center;
+      overflow:hidden;
+    }
+
+    .hero-logo{
+      width:96px;
+      height:96px;
+      margin:0 auto 16px;
+      border-radius:26px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.018));
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:0 8px 22px rgba(0,0,0,.18);
+      overflow:hidden;
+    }
+
+    .hero-logo img{
+      width:70px;
+      height:70px;
+      object-fit:contain;
+    }
+
+    .hero h1{
+      margin:0;
+      font-size:clamp(38px, 5.6vw, 68px);
+      line-height:1.02;
+      letter-spacing:-.05em;
+    }
+
+    .hero p{
+      margin:14px auto 0;
+      max-width:860px;
+      color:var(--muted);
+      font-size:clamp(17px, 2vw, 21px);
+      line-height:1.65;
+    }
+
+    .facts{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:10px;
+      margin-top:16px;
+    }
+
+    .fact{
+      position:relative;
+      overflow:hidden;
+      padding:15px 14px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(19,36,58,.96), rgba(15,27,43,.96));
+      box-shadow:0 8px 18px rgba(0,0,0,.14);
+    }
+
+    .fact::before{
+      content:"";
+      position:absolute;
+      inset:0 auto 0 0;
+      width:3px;
+      background:linear-gradient(180deg, var(--gold), transparent);
+    }
+
+    .fact b{
+      display:block;
+      font-size:26px;
+      line-height:1;
+      color:#fff;
+      letter-spacing:-.03em;
+    }
+
+    .fact strong{
+      display:block;
+      margin-top:8px;
+      font-size:14px;
+      color:#fff;
+    }
+
+    .fact span{
+      display:block;
+      margin-top:5px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.46;
+    }
+
+    .section{
+      margin-top:16px;
+      padding:18px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(15,27,43,.96), rgba(12,22,35,.96));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .section h2{
+      margin:0 0 14px;
+      font-size:clamp(24px, 3vw, 36px);
+      line-height:1.05;
+      letter-spacing:-.035em;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:10px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+
+    .card{
+      padding:15px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.022), rgba(255,255,255,.012));
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      padding:5px 10px;
+      border-radius:999px;
+      background:rgba(212,175,55,.10);
+      border:1px solid rgba(212,175,55,.18);
+      color:var(--gold);
+      font-size:11px;
+      letter-spacing:.05em;
+      margin-bottom:8px;
+      text-transform:uppercase;
+    }
+
+    .card h3{
+      margin:0 0 7px;
+      font-size:16px;
+      line-height:1.24;
+      color:#fff;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    /* VERTICAL POWER */
+    .power-wrap{
+      position:relative;
+      max-width:980px;
+      margin:0 auto;
+      padding:6px 4px 2px;
+      overflow:hidden;
+    }
+
+    .power-core{
+      position:relative;
+      display:flex;
+      justify-content:center;
+      margin-bottom:18px;
+    }
+
+    .crown-node{
+      position:relative;
+      width:min(100%, 320px);
+      padding:18px 16px 15px;
+      border-radius:22px;
+      border:1px solid rgba(212,175,55,.30);
+      background:
+        linear-gradient(180deg, rgba(212,175,55,.12), rgba(255,255,255,.02)),
+        linear-gradient(135deg, rgba(105,183,255,.05), transparent 62%);
+      box-shadow:
+        0 14px 28px rgba(0,0,0,.18),
+        0 0 22px rgba(212,175,55,.05);
+      text-align:center;
+      opacity:0;
+      transform:translateY(14px) scale(.986);
+    }
+
+    .crown-mark{
+      width:62px;
+      height:20px;
+      margin:0 auto 10px;
+      position:relative;
+    }
+
+    .crown-mark::before,
+    .crown-mark::after{
+      content:"";
+      position:absolute;
+      inset:auto 0 0 0;
+      height:10px;
+      border-radius:999px 999px 6px 6px;
+      background:linear-gradient(180deg, var(--gold2), var(--gold));
+      opacity:.95;
+    }
+
+    .crown-mark::after{
+      inset:-8px 8px auto 8px;
+      height:16px;
+      clip-path:polygon(0% 100%, 16% 26%, 34% 100%, 50% 8%, 66% 100%, 84% 26%, 100% 100%);
+      border-radius:0;
+      background:linear-gradient(180deg, #f7de8b, var(--gold));
+    }
+
+    .crown-node .tag,
+    .power-card .tag{
+      display:inline-block;
+      margin-bottom:8px;
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--gold2);
+    }
+
+    .crown-node h3,
+    .power-card h3{
+      margin:0 0 6px;
+      color:#fff;
+      font-size:18px;
+      line-height:1.18;
+    }
+
+    .crown-node p,
+    .power-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:13.5px;
+      line-height:1.46;
+    }
+
+    .power-spine{
+      position:absolute;
+      top:124px;
+      left:50%;
+      width:3px;
+      height:28px;
+      transform:translateX(-50%) scaleY(0);
+      transform-origin:top;
+      border-radius:999px;
+      background:linear-gradient(180deg, rgba(212,175,55,.8), rgba(212,175,55,.12));
+      opacity:0;
+    }
+
+    .power-grid{
+      position:relative;
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:12px;
+      align-items:start;
+      padding-top:18px;
+    }
+
+    .power-grid::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:calc(16.666% + 18px);
+      right:calc(16.666% + 18px);
+      height:2px;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(105,183,255,.18), rgba(212,175,55,.55), rgba(154,124,255,.18));
+      opacity:0;
+      transform:scaleX(0);
+      transform-origin:center;
+    }
+
+    .power-column{
+      position:relative;
+      padding-top:18px;
+      opacity:0;
+      transform:translateY(14px);
+    }
+
+    .power-column::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:50%;
+      width:2px;
+      height:18px;
+      transform:translateX(-50%) scaleY(0);
+      transform-origin:top;
+      background:linear-gradient(180deg, rgba(212,175,55,.78), rgba(212,175,55,.14));
+      border-radius:999px;
+      opacity:0;
+    }
+
+    .power-card{
+      position:relative;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)),
+        linear-gradient(135deg, rgba(105,183,255,.03), transparent 55%);
+      box-shadow:0 10px 22px rgba(0,0,0,.12);
+    }
+
+    .power-card::after{
+      content:"";
+      position:absolute;
+      left:16px;
+      right:16px;
+      bottom:0;
+      height:2px;
+      border-radius:999px;
+      background:linear-gradient(90deg, transparent, rgba(212,175,55,.55), transparent);
+    }
+
+    .power-column.col-1 .power-card{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)),
+        linear-gradient(135deg, rgba(105,183,255,.06), transparent 60%);
+    }
+
+    .power-column.col-2 .power-card{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)),
+        linear-gradient(135deg, rgba(121,217,163,.05), transparent 60%);
+    }
+
+    .power-column.col-3 .power-card{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)),
+        linear-gradient(135deg, rgba(154,124,255,.06), transparent 60%);
+    }
+
+    .power-stack{
+      display:grid;
+      gap:8px;
+      margin-top:8px;
+    }
+
+    .sub-node{
+      padding:12px 12px 11px;
+      border-radius:15px;
+      border:1px solid rgba(255,255,255,.07);
+      background:rgba(255,255,255,.02);
+      opacity:0;
+      transform:translateY(10px) scale(.986);
+    }
+
+    .sub-node h4{
+      margin:0 0 4px;
+      color:#fff;
+      font-size:14px;
+      line-height:1.24;
+    }
+
+    .sub-node p{
+      margin:0;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.42;
+    }
+
+    .power-wrap.show .crown-node{
+      opacity:1;
+      transform:none;
+      transition:transform .48s var(--ease), opacity .3s ease;
+    }
+
+    .power-wrap.show .power-spine{
+      opacity:1;
+      transform:translateX(-50%) scaleY(1);
+      transition:transform .34s var(--ease) .08s, opacity .18s ease .08s;
+    }
+
+    .power-wrap.show .power-grid::before{
+      opacity:1;
+      transform:scaleX(1);
+      transition:transform .42s var(--ease) .2s, opacity .18s ease .2s;
+    }
+
+    .power-wrap.show .power-column{
+      opacity:1;
+      transform:none;
+      transition:transform .42s var(--ease), opacity .26s ease;
+      transition-delay:calc(.28s + var(--i) * .1s);
+    }
+
+    .power-wrap.show .power-column::before{
+      opacity:1;
+      transform:translateX(-50%) scaleY(1);
+      transition:transform .26s var(--ease), opacity .18s ease;
+      transition-delay:calc(.36s + var(--i) * .1s);
+    }
+
+    .power-wrap.show .sub-node{
+      opacity:1;
+      transform:none;
+      transition:transform .4s var(--ease), opacity .22s ease;
+      transition-delay:calc(.44s + var(--i) * .1s + var(--j) * .08s);
+    }
+
+    /* TIMELINE */
+    .reform-line{
+      position:relative;
+      max-width:980px;
+      margin:0 auto;
+      padding:22px 4px 0;
+      overflow:hidden;
+    }
+
+    .reform-track{
+      position:absolute;
+      top:46px;
+      left:8%;
+      right:8%;
+      height:4px;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(105,183,255,.18), rgba(212,175,55,.72), rgba(154,124,255,.22));
+    }
+
+    .reform-grid{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:repeat(5, minmax(0, 1fr));
+      gap:10px;
+    }
+
+    .reform-item{
+      opacity:0;
+      transform:translateY(16px);
+    }
+
+    .reform-dot{
+      width:18px;
+      height:18px;
+      margin:0 auto 10px;
+      border-radius:50%;
+      background:radial-gradient(circle, #fff 0 22%, var(--gold) 23% 100%);
+      box-shadow:0 0 0 5px rgba(212,175,55,.12);
+    }
+
+    .year-pill{
+      width:max-content;
+      margin:0 auto 10px;
+      padding:7px 12px;
+      border-radius:999px;
+      background:rgba(212,175,55,.09);
+      border:1px solid rgba(212,175,55,.18);
+      color:#fff;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .reform-card{
+      height:100%;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.024), rgba(255,255,255,.012));
+      box-shadow:0 10px 20px rgba(0,0,0,.12);
+    }
+
+    .reform-card h3{
+      margin:0 0 6px;
+      font-size:15px;
+      color:#fff;
+      line-height:1.24;
+    }
+
+    .reform-card p{
+      margin:0;
+      font-size:13.5px;
+      color:var(--muted);
+      line-height:1.48;
+    }
+
+    .reform-line.show .reform-item{
+      opacity:1;
+      transform:none;
+      transition:transform .44s var(--ease), opacity .24s ease;
+      transition-delay:calc(.08s + var(--k) * .09s);
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+      margin-top:8px;
+    }
+
+    .chip{
+      padding:6px 9px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      font-size:12px;
+      color:#dfe8f4;
+    }
+
+    .remember{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:10px;
+    }
+
+    .remember-list{
+      display:grid;
+      gap:8px;
+    }
+
+    .remember-item{
+      display:grid;
+      grid-template-columns:42px 1fr;
+      gap:10px;
+      align-items:start;
+      padding:13px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.022), rgba(255,255,255,.012));
+    }
+
+    .remember-num{
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      background:rgba(212,175,55,.10);
+      border:1px solid rgba(212,175,55,.20);
+      color:var(--gold);
+      font-weight:800;
+      font-size:16px;
+    }
+
+    .remember-item strong{
+      display:block;
+      margin-bottom:4px;
+      color:#fff;
+      font-size:15px;
+    }
+
+    .remember-item span{
+      display:block;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.45;
+    }
+
+    .memory-box{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--line-gold);
+      background:linear-gradient(180deg, rgba(212,175,55,.07), rgba(255,255,255,.015));
+    }
+
+    .memory-box h3{
+      margin:0 0 8px;
+      font-size:17px;
+      color:#fff;
+    }
+
+    .memory-box ul{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .memory-box li+li{margin-top:7px}
+
+    .terms{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+
+    details.term{
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.022), rgba(255,255,255,.012));
+      overflow:hidden;
+    }
+
+    details.term summary{
+      list-style:none;
+      cursor:pointer;
+      padding:14px 15px;
+      color:#fff;
+      font-weight:700;
+      position:relative;
+      font-size:15px;
+    }
+
+    details.term summary::-webkit-details-marker{display:none}
+
+    details.term summary::after{
+      content:"+";
+      position:absolute;
+      right:15px;
+      top:50%;
+      transform:translateY(-50%);
+      color:var(--gold);
+      font-size:20px;
+      transition:transform .22s ease;
+    }
+
+    details.term[open] summary::after{
+      transform:translateY(-50%) rotate(45deg);
+    }
+
+    details.term p{
+      margin:0;
+      padding:0 15px 14px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.48;
+    }
+
+    footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      padding:14px 4px 2px;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(20px) scale(.986);
+      transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+      will-change:opacity,transform;
+    }
+
+    .reveal.in{
+      opacity:1;
+      transform:none;
+    }
+
+    .stagger > *{
+      opacity:0;
+      transform:translateY(12px);
+      transition:opacity .44s var(--ease), transform .44s var(--ease);
+      transition-delay:calc(var(--i, 0) * 65ms);
+    }
+
+    .reveal.in.stagger > *{
+      opacity:1;
+      transform:none;
+    }
+
+    @media (max-width: 980px){
+      .facts,
+      .grid-3,
+      .grid-2,
+      .terms{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .remember{
+        grid-template-columns:1fr;
+      }
+
+      .power-grid{
+        grid-template-columns:1fr;
+        gap:10px;
+        padding-top:0;
+      }
+
+      .power-spine,
+      .power-grid::before,
+      .power-column::before{
+        display:none;
+      }
+
+      .power-column{
+        padding-top:0;
+      }
+
+      .reform-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .reform-track{
+        display:none;
+      }
+    }
+
+    @media (max-width: 760px){
+      main{padding:14px 12px 40px}
+      .hero{padding:20px 16px 18px;border-radius:24px}
+      .section{padding:15px;border-radius:22px}
+
+      .hero-logo{
+        width:78px;
+        height:78px;
+        border-radius:22px;
+      }
+
+      .hero-logo img{
+        width:58px;
+        height:58px;
+      }
+
+      .facts,
+      .grid-3,
+      .grid-2,
+      .terms,
+      .reform-grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,
+      *::before,
+      *::after{
+        animation:none !important;
+        transition:none !important;
+      }
+      .reveal,
+      .reveal > *,
+      .crown-node,
+      .power-column,
+      .sub-node,
+      .reform-item,
+      .power-spine,
+      .power-grid::before{
+        opacity:1 !important;
+        transform:none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <section class="hero reveal in">
+      <div class="hero-logo">
+        <img src="./img/LOGO.png" alt="Логотип">
+      </div>
+
+      <h1>Государственное управление<br>в Кокандском ханстве</h1>
+      <p>
+        Кокандское ханство выстроило монархическую систему власти, основанную на традициях
+        узбекской государственности. Во главе стоял хан, высшим органом считался даргох,
+        а структура управления менялась вместе с ростом территории и усилением военных задач.
+      </p>
+    </section>
+
+    <section class="facts reveal stagger">
+      <article class="fact" style="--i:0">
+        <b>Хан</b>
+        <strong>верховный правитель</strong>
+        <span>Назначал главных управленцев и контролировал ключевые области ханства.</span>
+      </article>
+
+      <article class="fact" style="--i:1">
+        <b>Даргох</b>
+        <strong>высший орган власти</strong>
+        <span>Именно здесь сосредоточивались основные функции центрального управления.</span>
+      </article>
+
+      <article class="fact" style="--i:2">
+        <b>1810</b>
+        <strong>усиление мингбаши</strong>
+        <span>Верховная должность получила ярко выраженный военно-административный характер.</span>
+      </article>
+
+      <article class="fact" style="--i:3">
+        <b>1831</b>
+        <strong>беклар-беги</strong>
+        <span>Особый титул для наместника Ташкента и северных территорий.</span>
+      </article>
+    </section>
+
+    <section class="section reveal">
+      <h2>Система управления</h2>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="pill">Монархия</div>
+          <h3>Хан — вершина власти</h3>
+          <p>Он руководил государством и утверждал ключевые назначения в центре и на местах.</p>
+        </article>
+
+        <article class="card">
+          <div class="pill">Центр</div>
+          <h3>Даргох</h3>
+          <p>При Мингах именно даргох стал главным местом, где сосредоточилось центральное управление.</p>
+        </article>
+
+        <article class="card">
+          <div class="pill">Перемены</div>
+          <h3>Военный приоритет</h3>
+          <p>Расширение границ и внешние угрозы сделали управление более собранным и жёстким.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Вертикаль власти</h2>
+
+      <div class="power-wrap" id="powerWrap">
+        <div class="power-core">
+          <div class="crown-node">
+            <div class="crown-mark"></div>
+            <span class="tag">Вершина</span>
+            <h3>Хан</h3>
+            <p>Верховный правитель Кокандского ханства.</p>
+          </div>
+        </div>
+
+        <div class="power-spine"></div>
+
+        <div class="power-grid">
+          <div class="power-column col-1" style="--i:0">
+            <div class="power-card">
+              <span class="tag">Центр</span>
+              <h3>Даргох</h3>
+              <p>Высший орган государственной власти.</p>
+            </div>
+            <div class="power-stack">
+              <div class="sub-node" style="--i:0; --j:0">
+                <h4>Мингбаши</h4>
+                <p>Главный визирь и главнокомандующий.</p>
+              </div>
+              <div class="sub-node" style="--i:0; --j:1">
+                <h4>Диванбеги</h4>
+                <p>Казна, доходы и расходы.</p>
+              </div>
+              <div class="sub-node" style="--i:0; --j:2">
+                <h4>Инак и аталык</h4>
+                <p>Советники и доверённые лица хана.</p>
+              </div>
+              <div class="sub-node" style="--i:0; --j:3">
+                <h4>Шейх-уль-ислам и кази</h4>
+                <p>Религия, право и судебные дела.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="power-column col-2" style="--i:1">
+            <div class="power-card">
+              <span class="tag">Места</span>
+              <h3>Хокимы областей</h3>
+              <p>Назначались ханом и управляли регионами.</p>
+            </div>
+            <div class="power-stack">
+              <div class="sub-node" style="--i:1; --j:0">
+                <h4>Саркор / мирзабаши / батур-баши</h4>
+                <p>Помощники в административной системе.</p>
+              </div>
+              <div class="sub-node" style="--i:1; --j:1">
+                <h4>Муфтий / аълам / раис</h4>
+                <p>Социальная, духовная и правовая жизнь.</p>
+              </div>
+              <div class="sub-node" style="--i:1; --j:2">
+                <h4>Амины и аксакалы</h4>
+                <p>Низшее звено: сёла, аминства, аксакальства.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="power-column col-3" style="--i:2">
+            <div class="power-card">
+              <span class="tag">Особый статус</span>
+              <h3>Беклар-беги</h3>
+              <p>Наместник Ташкента с расширенными полномочиями.</p>
+            </div>
+            <div class="power-stack">
+              <div class="sub-node" style="--i:2; --j:0">
+                <h4>Северные территории</h4>
+                <p>Ташкент, Туркестан, Чимкент, Аулиеата.</p>
+              </div>
+              <div class="sub-node" style="--i:2; --j:1">
+                <h4>Политика + экономика + войско</h4>
+                <p>Контроль над удалёнными землями ханства.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Таймлайн реформ</h2>
+
+      <div class="reform-line" id="reformLine">
+        <div class="reform-track"></div>
+
+        <div class="reform-grid">
+          <article class="reform-item" style="--k:0">
+            <div class="reform-dot"></div>
+            <div class="year-pill">XVIII век</div>
+            <div class="reform-card">
+              <h3>Минги сохраняют традиции</h3>
+              <p>Управление строится на прежней узбекской государственной основе.</p>
+            </div>
+          </article>
+
+          <article class="reform-item" style="--k:1">
+            <div class="reform-dot"></div>
+            <div class="year-pill">До 1810</div>
+            <div class="reform-card">
+              <h3>Кушбеги</h3>
+              <p>Функции главного визиря ещё близки к бухарской модели управления.</p>
+            </div>
+          </article>
+
+          <article class="reform-item" style="--k:2">
+            <div class="reform-dot"></div>
+            <div class="year-pill">Умар-хан</div>
+            <div class="reform-card">
+              <h3>Мингбаши</h3>
+              <p>Высшая должность соединяет управление государством и руководство войском.</p>
+            </div>
+          </article>
+
+          <article class="reform-item" style="--k:3">
+            <div class="reform-dot"></div>
+            <div class="year-pill">1831</div>
+            <div class="reform-card">
+              <h3>Беклар-беги</h3>
+              <p>Наместник Ташкента получает особые полномочия над севером ханства.</p>
+            </div>
+          </article>
+
+          <article class="reform-item" style="--k:4">
+            <div class="reform-dot"></div>
+            <div class="year-pill">До 1840-х</div>
+            <div class="reform-card">
+              <h3>Чёткое деление</h3>
+              <p>Области, саркории, аминства и аксакальства образуют структурную систему местной власти.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Территория и население</h2>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="pill">Территория</div>
+          <h3>Фергана — ядро ханства</h3>
+          <p>
+            Центром была Ферганская долина. Позже ханство расширилось за счёт Худжанда,
+            Оша, Узгена, Ташкента и части Дашти Кипчака.
+          </p>
+          <div class="chips">
+            <span class="chip">Маргилан</span>
+            <span class="chip">Андижан</span>
+            <span class="chip">Наманган</span>
+            <span class="chip">Ташкент</span>
+            <span class="chip">Туркестан</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pill">Население</div>
+          <h3>Многоэтничное ханство</h3>
+          <p>
+            Основу составляли узбеки. Также жили таджики, кыргызы, каракалпаки и малые группы:
+            люли, мазанги, агача, индийцы.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Что важно запомнить к тесту</h2>
+
+      <div class="remember">
+        <div class="remember-list">
+          <div class="remember-item">
+            <div class="remember-num">1</div>
+            <div>
+              <strong>Хан — вершина власти</strong>
+              <span>Кокандское ханство было монархией.</span>
+            </div>
+          </div>
+
+          <div class="remember-item">
+            <div class="remember-num">2</div>
+            <div>
+              <strong>Даргох — центр управления</strong>
+              <span>Высший орган государственной власти.</span>
+            </div>
+          </div>
+
+          <div class="remember-item">
+            <div class="remember-num">3</div>
+            <div>
+              <strong>Мингбаши усилил верхнюю власть</strong>
+              <span>Эта должность объединяла управление и войско.</span>
+            </div>
+          </div>
+
+          <div class="remember-item">
+            <div class="remember-num">4</div>
+            <div>
+              <strong>1831 — беклар-беги</strong>
+              <span>Особый титул для наместника Ташкента.</span>
+            </div>
+          </div>
+
+          <div class="remember-item">
+            <div class="remember-num">5</div>
+            <div>
+              <strong>На местах управляли хокимы</strong>
+              <span>Ниже шли саркории, аминства и аксакальства.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="memory-box">
+          <h3>Мини-формула темы</h3>
+          <ul>
+            <li>Хан — власть.</li>
+            <li>Даргох — центр.</li>
+            <li>Мингбаши — власть + армия.</li>
+            <li>Беклар-беги — северные земли.</li>
+            <li>Хокимы, амины, аксакалы — местное управление.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Термины</h2>
+
+      <div class="terms">
+        <details class="term">
+          <summary>Даргох</summary>
+          <p>Высший орган государственной власти в Кокандском ханстве.</p>
+        </details>
+
+        <details class="term">
+          <summary>Мингбаши</summary>
+          <p>Высшая должность, объединившая функции визиря и военного руководителя.</p>
+        </details>
+
+        <details class="term">
+          <summary>Беклар-беги</summary>
+          <p>Особый титул наместника Ташкента для контроля северных территорий.</p>
+        </details>
+
+        <details class="term">
+          <summary>Диванбеги</summary>
+          <p>Чиновник, ведавший казной, доходами и расходами государства.</p>
+        </details>
+
+        <details class="term">
+          <summary>Хоким</summary>
+          <p>Глава области, назначаемый ханом.</p>
+        </details>
+
+        <details class="term">
+          <summary>Аксакальство</summary>
+          <p>Низшая административная единица, объединявшая одно крупное или несколько мелких сёл.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      © 2026 · Leader IT · История Узбекистана
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if (reduceMotion) {
+        revealItems.forEach(el => el.classList.add('in'));
+        document.getElementById('powerWrap')?.classList.add('show');
+        document.getElementById('reformLine')?.classList.add('show');
+        return;
+      }
+
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            obs.unobserve(entry.target);
+          }
+        }
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -8% 0px"
+      });
+
+      revealItems.forEach(el => revealObserver.observe(el));
+
+      const powerWrap = document.getElementById('powerWrap');
+      if (powerWrap) {
+        const powerObserver = new IntersectionObserver((entries, obs) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              powerWrap.classList.add('show');
+              obs.unobserve(entry.target);
+            }
+          }
+        }, {
+          threshold: 0.18,
+          rootMargin: "0px 0px -6% 0px"
+        });
+        powerObserver.observe(powerWrap);
+      }
+
+      const reformLine = document.getElementById('reformLine');
+      if (reformLine) {
+        const reformObserver = new IntersectionObserver((entries, obs) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              reformLine.classList.add('show');
+              obs.unobserve(entry.target);
+            }
+          }
+        }, {
+          threshold: 0.18,
+          rootMargin: "0px 0px -6% 0px"
+        });
+        reformObserver.observe(reformLine);
+      }
+    })();
+  </script>
+</body>
+</html>
